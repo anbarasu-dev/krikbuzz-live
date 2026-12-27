@@ -82,9 +82,7 @@ const createPrediction = async (req, res) => {
     if (
       match.status !== "live" ||
       match.currentInnings !== 1 ||
-      match.matchWinnerPredictionsOpen !== true ||
-      !match.matchWinnerPredictionClosesAt ||
-      new Date() >= new Date(match.matchWinnerPredictionClosesAt)
+      match.matchWinnerPredictionsOpen !== true
     ) {
       return res.status(400).json({
         message: "Match-winner predictions are closed"

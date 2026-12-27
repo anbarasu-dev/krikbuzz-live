@@ -403,7 +403,7 @@ async function restartMatch() {
           simulationRunning: true,
           ...getPredictionWindow(1, 1),
           matchWinnerPredictionsOpen: true,
-          matchWinnerPredictionClosesAt: new Date(Date.now() + 60000),
+          matchWinnerPredictionClosesAt: null,
           predictionClosesAt: null,
           lastSequence: nextSequence,
           recentBalls: [],
@@ -463,6 +463,8 @@ async function startSecondInnings(
         firstInningsScore: firstScore,
         firstInningsWickets: firstWickets,
         ...getPredictionWindow(2, 1),
+        matchWinnerPredictionsOpen: false,
+        matchWinnerPredictionClosesAt: null,
         innings: 2,
         currentInnings: 2,
         score: 0,
@@ -899,8 +901,7 @@ async function updateScore() {
 
     const matchWinnerOpen =
       match.matchWinnerPredictionsOpen === true &&
-      match.matchWinnerPredictionClosesAt &&
-      new Date() < new Date(match.matchWinnerPredictionClosesAt);
+      innings === 1;
 
     const updateResult = await Match.collection.updateOne(
       {
@@ -931,10 +932,7 @@ async function updateScore() {
           simulationRunning: true,
           ...nextWindow,
           matchWinnerPredictionsOpen: !!matchWinnerOpen,
-          matchWinnerPredictionClosesAt:
-            matchWinnerOpen
-              ? match.matchWinnerPredictionClosesAt
-              : null,
+          matchWinnerPredictionClosesAt: null,
           predictionClosesAt: null
         }
       }
