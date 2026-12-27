@@ -1063,13 +1063,33 @@ async function startSimulator() {
   console.log("Cricket Score Simulator Started");
 
   try {
-    const match = await Match.collection.findOne({
+    let match = await Match.collection.findOne({
       matchId: MATCH_ID
     });
 
     if (!match) {
-      console.log("Demo match not found.");
-      return;
+      console.log("Demo match not found. Creating demo match...");
+
+      await Match.create({
+        matchId: MATCH_ID,
+        team1: {
+          name: "Mumbai Indians",
+          shortName: "MI"
+        },
+        team2: {
+          name: "Royal Challengers",
+          shortName: "RCB"
+        },
+        format: "T20",
+        status: "live",
+        currentInnings: 1
+      });
+
+      match = await Match.collection.findOne({
+        matchId: MATCH_ID
+      });
+
+      console.log("Demo match created successfully.");
     }
 
     if (match.status === "completed") {
