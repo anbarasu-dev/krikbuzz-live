@@ -1,6 +1,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Navbar from "../components/Navbar";
+import { API_BASE, WS_BASE } from "../config/api";
 
 import {
   Send,
@@ -24,8 +25,8 @@ import {
   PinOff
 } from "lucide-react";
 
-const API_URL = "http://127.0.0.1:5051/api/chat";
-const WS_URL = "ws://127.0.0.1:5051/ws?matchId=chat";
+const API_URL = `${API_BASE}/api/chat`;
+const WS_URL = `${WS_BASE}/ws?matchId=chat`;
 
 const EMOJIS = [
   "😀", "😂", "🤣", "😊", "😍", "🥰",

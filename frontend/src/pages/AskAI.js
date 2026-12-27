@@ -1,6 +1,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Navbar from "../components/Navbar";
+import { API_BASE } from "../config/api";
 
 import {
   Send,
@@ -17,8 +18,8 @@ import {
   BarChart3
 } from "lucide-react";
 
-const API_URL = "http://127.0.0.1:5051/api/ai/ask";
-const MATCH_API_URL = "http://127.0.0.1:5051/api/matches/live";
+const API_URL = `${API_BASE}/api/ai/ask`;
+const MATCH_API_URL = `${API_BASE}/api/matches/live`;
 
 const suggestions = [
   {

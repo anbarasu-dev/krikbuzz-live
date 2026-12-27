@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
+import { API_BASE } from "../config/api";
 
 import {
   Trophy,
@@ -14,8 +15,8 @@ import {
   BarChart3
 } from "lucide-react";
 
-const MATCH_API_URL = "http://127.0.0.1:5051/api/matches/live";
-const AI_API_URL = "http://127.0.0.1:5051/api/ai/ask";
+const MATCH_API_URL = `${API_BASE}/api/matches/live`;
+const AI_API_URL = `${API_BASE}/api/ai/ask`;
 
 function AIPrediction() {
   const [matches, setMatches] = useState([]);

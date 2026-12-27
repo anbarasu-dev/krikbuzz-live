@@ -2,8 +2,9 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Lock, Mail, Eye, EyeOff } from "lucide-react";
+import { API_BASE } from "../config/api";
 
-const API_URL = "http://localhost:5051/api/auth";
+const API_URL = `${API_BASE}/api/auth`;
 
 function Login() {
   const navigate = useNavigate();

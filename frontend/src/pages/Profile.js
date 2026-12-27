@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import { API_BASE } from "../config/api";
 
 import {
   UserCircle,
@@ -22,7 +23,7 @@ import {
   Star
 } from "lucide-react";
 
-const API_URL = "http://localhost:5051/api/users";
+const API_URL = `${API_BASE}/api/users`;
 
 function Profile() {
   const navigate = useNavigate();

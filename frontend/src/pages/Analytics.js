@@ -22,8 +22,9 @@ import {
   AlertCircle
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { API_BASE } from "../config/api";
 
-const API_URL = "http://127.0.0.1:5051/api/analytics/demo";
+const API_URL = `${API_BASE}/api/analytics/demo`;
 
 function StatCard({ title, value, subtitle, icon: Icon }) {
   return (

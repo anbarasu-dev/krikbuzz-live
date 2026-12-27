@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { API_BASE } from "../config/api";
 
 import {
   Activity,
@@ -40,7 +41,7 @@ function Navbar() {
   const [unreadCount, setUnreadCount] = useState(0);
   const [notificationLoading, setNotificationLoading] = useState(false);
 
-  const API_URL = "http://localhost:5051";
+  const API_URL = API_BASE;
 
   // Verify login and admin role from backend
   useEffect(() => {

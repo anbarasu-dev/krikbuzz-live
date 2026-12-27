@@ -1,5 +1,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
+import { API_BASE } from "../config/api";
+
 import {
   LayoutDashboard,
   Users,
@@ -16,7 +18,7 @@ import {
   ChevronRight
 } from "lucide-react";
 
-const API = "http://localhost:5051/api/admin";
+const API = `${API_BASE}/api/admin`;
 
 const AdminDashboard = () => {
   const [activeTab, setActiveTab] = useState("overview");

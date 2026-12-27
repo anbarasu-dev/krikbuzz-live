@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
+import { API_BASE } from "../config/api";
 
 function ProtectedRoute({ children }) {
   const [authenticated, setAuthenticated] = useState(null);
@@ -24,7 +25,7 @@ function ProtectedRoute({ children }) {
 
       try {
         const response = await fetch(
-          "http://localhost:5051/api/auth/me",
+          `${API_BASE}/api/auth/me`,
           {
             method: "GET",
             headers: {

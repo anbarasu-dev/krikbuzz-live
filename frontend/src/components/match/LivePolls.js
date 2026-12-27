@@ -1,5 +1,6 @@
 
 import React, { useCallback, useEffect, useState } from "react";
+import { API_BASE } from "../../config/api";
 import {
   BarChart3,
   Plus,
@@ -9,7 +10,7 @@ import {
   Vote
 } from "lucide-react";
 
-const API_URL = "http://localhost:5051/api/polls";
+const API_URL = `${API_BASE}/api/polls`;
 
 function getUserId() {
   try {

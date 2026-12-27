@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
+import { API_BASE } from "../config/api";
 import {
   Trophy,
   Medal,
@@ -9,7 +10,7 @@ import {
   Crown
 } from "lucide-react";
 
-const API_URL = "http://127.0.0.1:5051/api";
+const API_URL = `${API_BASE}/api`;
 
 function Leaderboard() {
   const [players, setPlayers] = useState([]);

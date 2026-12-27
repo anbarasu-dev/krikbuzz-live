@@ -2,8 +2,9 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import { API_BASE } from "../config/api";
 
-const API_URL = "http://localhost:5051/api";
+const API_URL = `${API_BASE}/api`;
 
 function Predictions() {
   const [matches, setMatches] = useState([]);

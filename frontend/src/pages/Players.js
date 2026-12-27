@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from "react";
+import { API_BASE } from "../config/api";
 import {
   Search,
   Users,
@@ -14,7 +15,7 @@ import {
   UserRound
 } from "lucide-react";
 
-const API_URL = "http://localhost:5051/api/players";
+const API_URL = `${API_BASE}/api/players`;
 
 // Supports different photo field names from the backend API.
 function PlayerAvatar({ player, size = "large" }) {
